@@ -48,7 +48,10 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function (): void {
         Route::post('/spots/create', [Controllers\SpotsController::class, 'store'])->name('spots.store');
         Route::patch('/spots/{spot}', [Controllers\SpotsController::class, 'update'])->name('spots.update');
 
-        Route::get('/admin/users', [Controllers\AdminController::class, 'users'])->name('admin.users');
+        Route::prefix('admin')->name('admin.')->group(function (): void {
+            Route::get('users', [Controllers\AdminController::class, 'users'])->name('users');
+            Route::delete('users/{user}', Controllers\Admin\Users\DeleteUserController::class)->name('users.destroy');
+        });
     });
 });
 
