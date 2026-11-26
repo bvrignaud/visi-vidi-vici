@@ -19,6 +19,7 @@
       attribution='Map data: &copy; <a href="https://www.openseamap.org">OpenSeaMap</a> contributors'
     />
     <template v-for="marker in markers" :key="marker.id">
+      <!-- @vue-ignore -->
       <l-marker
         v-if="marker.type === MarkerType.Webcam"
         :lat-lng="marker.coordinates"
