@@ -14,7 +14,6 @@ import { users as adminUsers } from '@/routes/admin'
 import { show as profileShow } from '@/routes/profile'
 import { index as webcamsIndex } from '@/routes/webcams'
 import { Head, Link, router, usePage } from '@inertiajs/vue3'
-import { trans } from 'laravel-vue-i18n'
 
 defineProps({
   title: String,
@@ -30,11 +29,11 @@ const logoutUser = () => {
 
 const baseNavLinks = [
   {
-    label: trans('Home'),
+    label: 'Home',
     route: home,
   },
   {
-    label: trans('Webcams'),
+    label: 'Webcams',
     route: webcamsIndex,
   },
   {
@@ -49,7 +48,7 @@ const navLinks = computed(() => {
   // Add admin link if user is admin
   if (auth.value.user?.is_admin) {
     links.push({
-      label: trans('Admin'),
+      label: 'Admin',
       route: adminUsers,
     })
   }
@@ -85,7 +84,7 @@ const navLinks = computed(() => {
                   :href="navLink.route().url"
                   :active="$page.url === navLink.route.url()"
                 >
-                  {{ navLink.label }}
+                  {{ $t(navLink.label) }}
                 </JetNavLink>
                 <template v-if="!auth.user">
                   <JetNavLink :href="login().url" :active="$page.url === login.url()">
