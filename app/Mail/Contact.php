@@ -16,7 +16,7 @@ class Contact extends Mailable implements ShouldQueue
     /**
      * @param  array<string, mixed>  $details
      */
-    public function __construct(private array $details) {}
+    public function __construct(private readonly array $details) {}
 
     /**
      * Build the message.
